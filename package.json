@@ -1,0 +1,45 @@
+{
+  "name": "bookshelf",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "dev:api": "tsx lambda/local.ts",
+    "build": "next build",
+    "build:lambda": "node scripts/build-lambda.mjs",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "test:offline": "tsx --test tests/offline.test.ts",
+    "test:browser": "tsx tests/browser.ts",
+    "check:infra": "terraform -chdir=infrastructure fmt -check -recursive && terraform -chdir=infrastructure init -backend=false -input=false && terraform -chdir=infrastructure validate",
+    "check:offline": "npm run lint && npm run typecheck && npm run test:offline && npm run build:lambda && npm run check:infra && npm run build"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "3.1181.0",
+    "next": "16.4.6",
+    "pg": "8.16.3",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.3.15",
+    "@next/env": "16.4.6",
+    "@tailwindcss/postcss": "^4",
+    "@types/aws-lambda": "8.10.159",
+    "@types/node": "^20",
+    "@types/pg": "8.15.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "esbuild": "0.25.12",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "playwright-core": "1.56.1",
+    "tailwindcss": "^4",
+    "tsx": "4.21.0",
+    "typescript": "^5"
+  }
+}
